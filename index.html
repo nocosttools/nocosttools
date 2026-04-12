@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JR News Media - Latest Updates</title>
+    <!-- Google Fonts use kar rahe hain professional look ke liye -->
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS Variables - Colors aur Theme set karne ke liye */
+        :root {
+            --primary-color: #d32f2f; /* News Red */
+            --secondary-color: #1a1a1a; /* Dark Black/Gray */
+            --accent-color: #f5f5f5; /* Light Gray Background */
+            --text-color: #333333;
+            --white: #ffffff;
+            --shadow: 0 4px 6px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* Basic Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--accent-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        /* Header / Navigation Bar */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .top-bar {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            padding: 5px 5%;
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+        }
+
+        .logo {
+            font-family: 'Merriweather', serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--primary-color);
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--secondary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            color: var(--secondary-color);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Main Layout Grid */
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 2fr 1fr; /* Main Content (2 parts) vs Sidebar (1 part) */
+            gap: 30px;
+        }
+
+        /* Featured Section (Hero) */
+        .hero-section {
+            grid-column: 1 / -1; /* Pure width pe chalega */
+            position: relative;
+            height: 450px;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .hero-section img {
+            width: 100%;
+            height: 100%;
+            transition: transform 0.5s ease;
+        }
+
+        .hero-section:hover img {
+            transform: scale(1.05);
+        }
+
+        .hero-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            padding: 40px 30px;
+            color: var(--white);
+        }
+
+        .category-tag {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 5px 10px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .hero-title {
+            font-family: 'Merriweather', serif;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        /* News Cards Grid */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .news-card {
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+
+        .card-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            transition: var(--transition);
+        }
+
+        .news-card:hover .card-image img {
+            transform: scale(1.1);
+        }
+
+        .card-content {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-meta {
+            font-size: 0.8rem;
+            color: #888;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-title {
+            font-family: 'Merriweather', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--secondary-color);
+        }
+
+        .card-excerpt {
+            font-size: 0.9rem;
+            color: #555;
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+
+        .read-more {
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        /* Sidebar Styling */
+        aside {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            height: fit-content;
+        }
+
+        .sidebar-title {
+            font-size: 1.2rem;
+            border-left: 4px solid var(--primary-color);
+            padding-left: 10px;
+            margin-bottom: 20px;
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
+
+        .trending-list li {
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+        }
+
+        .trending-list li:last-child {
+            border-bottom: none;
+        }
+
+        .trending-number {
+            font-size: 1.5rem;
+            color: #ddd;
+            font-weight: 900;
+            float: left;
+            margin-right: 15px;
+            line-height: 1;
+        }
+
+        .trending-title {
+            font-family: 'Merriweather', serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
+
+        .subscribe-box {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            padding: 25px;
+            border-radius: 8px;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .subscribe-box input {
+            width: 100%;
+            padding: 10px;
+            margin: 15px 0;
+            border: none;
+            border-radius: 4px;
+        }
+
+        .btn-subscribe {
+            background-color: var(--primary-color);
+            color: var(--white);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 700;
+            width: 100%;
+            transition: var(--transition);
+        }
+
+        .btn-subscribe:hover {
+            background-color: #b71c1c;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary-color);
+            color: #ccc;
+            padding: 50px 0 20px;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h3 {
+            color: var(--white);
+            margin-bottom: 20px;
+            font-family: 'Merriweather', serif;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid #333;
+            padding-top: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design (Mobile ke liye) */
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none; /* Mobile menu simplicity ke liye hide kiya hai */
+            }
+
+            .hero-title {
+                font-size: 1.5rem;
+            }
+
+            .top-bar {
+                flex-direction: column;
+                text-align: center;
+                gap: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Info Bar -->
+    <div class="top-bar">
+        <span>Latest Breaking News: Global Tech Summit 2024 begins in Silicon Valley.</span>
+        <span>Date: <span id="current-date"></span></span>
+    </div>
+
+    <!-- Header Section -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">JR <span>News Media</span></a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Politics</a></li>
+                    <li><a href="#">Technology</a></li>
+                    <li><a href="#">Sports</a></li>
+                    <li><a href="#">Entertainment</a></li>
+                    <li><a href="#">Business</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="container">
+        
+        <!-- Hero Section (Top Featured Story) -->
+        <section class="hero-section">
+            <img src="https://picsum.photos/seed/tech/1200/600" alt="Featured News">
+            <div class="hero-content">
+                <span class="category-tag">Technology</span>
+                <h2 class="hero-title">Future of AI: How Artificial Intelligence is Shaping the Next Decade</h2>
+                <p>Experts from around the globe gather to discuss the ethical implications and advancements in machine learning.</p>
+            </div>
+        </section>
+
+        <!-- Left Column: News Grid -->
+        <section class="news-grid">
+            <!-- Article 1 -->
+            <article class="news-card">
+                <div class="card-image">
+                    <img src="https://picsum.photos/seed/pol/400/300" alt="News Image">
+                </div>
+                <div class="card-content">
+                    <div class="card-meta">
+                        <span class="category-tag" style="background:#333">Politics</span>
+                        <span>• 2 hours ago</span>
+                    </div>
+                    <h3 class="card-title">New Policy Changes Announced by the Government</h3>
+                    <p class="card-excerpt">A comprehensive look at the new economic policies set to roll out next month affecting the middle class.</p>
+                    <a href="#" class="read-more">Read Full Story &rarr;</a>
+                </div>
+            </article>
+
+            <!-- Article 2 -->
+            <article class="news-card">
+                <div class="card-image">
+                    <img src="https://picsum.photos/seed/sport/400/300" alt="News Image">
+                </div>
+                <div class="card-content">
+                    <div class="card-meta">
+                        <span class="category-tag" style="background:#2e7d32">Sports</span>
+                        <span>• 4 hours ago</span>
+                    </div>
+                    <h3 class="card-title">Championship Finals: An Epic Showdown</h3>
+                    <p class="card-excerpt">The underdogs clinch a stunning victory in the final seconds of the game last night.</p>
+                    <a href="#" class="read-more">Read Full Story &rarr;</a>
+                </div>
+            </article>
+
+            <!-- Article 3 -->
+            <article class="news-card">
+                <div class="card-image">
+                    <img src="https://picsum.photos/seed/finance/400/300" alt="News Image">
+                </div>
+                <div class="card-content">
+                    <div class="card-meta">
+                        <span class="category-tag" style="background:#1565c0">Business</span>
+                        <span>• 5 hours ago</span>
+                    </div>
+                    <h3 class="card-title">Stock Markets Hit Record Highs</h3>
+                    <p class="card-excerpt">Investors celebrate as major indices reach unprecedented levels amidst positive global trade talks.</p>
+                    <a href="#" class="read-more">Read Full Story &rarr;</a>
+                </div>
+            </article>
+
+            <!-- Article 4 -->
+            <article class="news-card">
+                <div class="card-image">
+                    <img src="https://picsum.photos/seed/health/400/300" alt="News Image">
+                </div>
+                <div class="card-content">
+                    <div class="card-meta">
+                        <span class="category-tag" style="background:#00695c">Health</span>
+                        <span>• 8 hours ago</span>
+                    </div>
+                    <h3 class="card-title">Breakthrough in Renewable Energy Research</h3>
+                    <p class="card-excerpt">Scientists discover a more efficient way to store solar power, potentially changing the energy landscape.</p>
+                    <a href="#" class="read-more">Read Full Story &rarr;</a>
+                </div>
+            </article>
+        </section>
+
+        <!-- Right Column: Sidebar -->
+        <aside>
+            <div class="sidebar-title">Trending Now</div>
+            <ul class="trending-list">
+                <li>
+                    <span class="trending-number">1</span>
+                    <a href="#" class="trending-title">Why Remote Work is Here to Stay According to CEOs</a>
+                </li>
+                <li>
+                    <span class="trending-number">2</span>
+                    <a href="#" class="trending-title">Top 10 Travel Destinations for 2024</a>
+                </li>
+                <li>
+                    <span class="trending-number">3</span>
+                    <a href="#" class="trending-title">New Electric Car Launch Creates Buzz</a>
+                </li>
+                <li>
+                    <span class="trending-number">4</span>
+                    <a href="#" class="trending-title">SpaceX Announces New Mars Mission Date</a>
+                </li>
+            </ul>
+
+            <div class="subscribe-box">
+                <h3>Subscribe to JR News</h3>
+                <p>Get the latest updates delivered straight to your inbox.</p>
+                <form onsubmit="event.preventDefault(); alert('Thank you for subscribing!');">
+                    <input type="email" placeholder="Enter your email" required>
+                    <button type="submit" class="btn-subscribe">Subscribe</button>
+                </form>
+            </div>
+        </aside>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3>JR News Media</h3>
+                <p>Your trusted source for breaking news, in-depth analysis, and stories that matter. We deliver the truth.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Categories</h3>
+                <ul>
+                    <li><a href="#">World News</a></li>
+                    <li><a href="#">Politics</a></li>
+                    <li><a href="#">Technology</a></li>
+                    <li><a href="#">Entertainment</a></li>
+                    <li><a href="#">Sports</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contact Us</h3>
+                <ul>
+                    <li>Email: contact@jrnews.com</li>
+                    <li>Phone: +1 234 567 890</li>
+                    <li>Address: 123 Media Street, NY</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Follow Us</h3>
+                <ul>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Twitter / X</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2024 JR News Media. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Simple Script for Date -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const dateElement = document.getElementById('current-date');
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            dateElement.textContent = new Date().toLocaleDateString('en-US', options);
+        });
+    </script>
+</body>
+</html>
